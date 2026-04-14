@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+out/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Runtime
+.cache/
+temp/
+tmp/
+
+# Database
+*.db
+*.sqlite
+dump.rdb
+
+# Uploads
+/post-service/public/uploads/*
+!/post-service/public/uploads/.gitkeep
+
+# Docker
+.dockerignore
+*.tar.gz
+
+# Testing
+coverage/
+.nyc_output/
+
+# OS
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# IDE specific
+vscode-settings.json
+.env.production

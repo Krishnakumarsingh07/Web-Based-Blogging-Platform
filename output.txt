@@ -1,0 +1,913 @@
+
+> blog-platform-microservices@1.0.0 start:all
+> concurrently "npm run dev:gateway" "npm run dev:auth" "npm run dev:user" "npm run dev:post" "npm run dev:comment" "npm run dev:like" "npm run dev:notification" "npm run dev:frontend"
+
+(node:9172) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[0] 
+[0] > blog-platform-microservices@1.0.0 dev:gateway
+[0] > nodemon api-gateway/index.js
+[0] 
+[1] 
+[1] > blog-platform-microservices@1.0.0 dev:auth
+[1] > nodemon auth-service/index.js
+[1] 
+[2] 
+[2] > blog-platform-microservices@1.0.0 dev:user
+[2] > nodemon user-service/index.js
+[2] 
+[3] 
+[3] > blog-platform-microservices@1.0.0 dev:post
+[3] > nodemon post-service/index.js
+[3] 
+[5] 
+[5] > blog-platform-microservices@1.0.0 dev:like
+[5] > nodemon like-service/index.js
+[5] 
+[4] 
+[4] > blog-platform-microservices@1.0.0 dev:comment
+[4] > nodemon comment-service/index.js
+[4] 
+[7] 
+[7] > blog-platform-microservices@1.0.0 dev:frontend
+[7] > cd frontend && npm run dev
+[7] 
+[6] 
+[6] > blog-platform-microservices@1.0.0 dev:notification
+[6] > nodemon notification-service/index.js
+[6] 
+[0] [33m[nodemon] 3.1.14[39m
+[0] [33m[nodemon] to restart at any time, enter `rs`[39m
+[0] [33m[nodemon] watching path(s): *.*[39m
+[0] [33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[0] [32m[nodemon] starting `node api-gateway/index.js`[39m
+[1] [33m[nodemon] 3.1.14[39m
+[1] [33m[nodemon] to restart at any time, enter `rs`[39m
+[1] [33m[nodemon] watching path(s): *.*[39m
+[1] [33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[1] [32m[nodemon] starting `node auth-service/index.js`[39m
+[2] [33m[nodemon] 3.1.14[39m
+[3] [33m[nodemon] 3.1.14[39m
+[2] [33m[nodemon] to restart at any time, enter `rs`[39m
+[2] [33m[nodemon] watching path(s): *.*[39m
+[2] [33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[3] [33m[nodemon] to restart at any time, enter `rs`[39m
+[2] [32m[nodemon] starting `node user-service/index.js`[39m
+[3] [33m[nodemon] watching path(s): *.*[39m
+[3] [33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[3] [32m[nodemon] starting `node post-service/index.js`[39m
+[5] [33m[nodemon] 3.1.14[39m
+[5] [33m[nodemon] to restart at any time, enter `rs`[39m
+[5] [33m[nodemon] watching path(s): *.*[39m
+[5] [33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[5] [32m[nodemon] starting `node like-service/index.js`[39m
+[4] [33m[nodemon] 3.1.14[39m
+[4] [33m[nodemon] to restart at any time, enter `rs`[39m
+[4] [33m[nodemon] watching path(s): *.*[39m
+[4] [33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[4] [32m[nodemon] starting `node comment-service/index.js`[39m
+[6] [33m[nodemon] 3.1.14[39m
+[6] [33m[nodemon] to restart at any time, enter `rs`[39m
+[6] [33m[nodemon] watching path(s): *.*[39m
+[6] [33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[6] [32m[nodemon] starting `node notification-service/index.js`[39m
+[7] 
+[7] > frontend@0.0.0 dev
+[7] > vite
+[7] 
+[0] API Gateway running on port 3000
+[0] RabbitMQ Connected
+[7] Port 5173 is in use, trying another one...
+[7] 
+[7]   [32m[1mVITE[22m v8.0.3[39m  [2mready in [0m[1m1018[22m[2m[0m ms[22m
+[7] 
+[7]   [32mΓ₧£[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5174[22m/[39m
+[7] [2m  [32mΓ₧£[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+[2] User Service running on port 3002
+[2] [userDB] MongoDB Connected: localhost
+[2] RabbitMQ Connected
+[4] node:events:486
+[4]       throw er; // Unhandled 'error' event
+[4]       ^
+[4] 
+[4] Error: listen EADDRINUSE: address already in use :::3004
+[4]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[4]     at listenInCluster (node:net:1997:12)
+[4]     at Server.listen (node:net:2102:7)
+[4]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[4]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\comment-service\index.js:19:5)
+[4]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[4]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[4]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[4]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[4]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[4] Emitted 'error' event on Server instance at:
+[4]     at emitErrorNT (node:net:1976:8)
+[4]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[4]   code: 'EADDRINUSE',
+[4]   errno: -4091,
+[4]   syscall: 'listen',
+[4]   address: '::',
+[4]   port: 3004
+[4] }
+[4] 
+[4] Node.js v24.13.0
+[4] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[1] Auth Service running on port 3001
+[1] [authDB] MongoDB Connected: localhost
+[6] Notification Service running on port 3006
+[6] [notificationDB] MongoDB Connected: localhost
+[6] RabbitMQ Connected
+[3] Post Service running on port 3003
+[3] [postDB] MongoDB Connected: localhost
+[3] Redis Client Connected
+[3] RabbitMQ Connected
+[5] node:events:486
+[5]       throw er; // Unhandled 'error' event
+[5]       ^
+[5] 
+[5] Error: listen EADDRINUSE: address already in use :::3005
+[5]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[5]     at listenInCluster (node:net:1997:12)
+[5]     at Server.listen (node:net:2102:7)
+[5]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[5]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\like-service\index.js:37:5)
+[5]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[5]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[5]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[5]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[5]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[5] Emitted 'error' event on Server instance at:
+[5]     at emitErrorNT (node:net:1976:8)
+[5]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[5]   code: 'EADDRINUSE',
+[5]   errno: -4091,
+[5]   syscall: 'listen',
+[5]   address: '::',
+[5]   port: 3005
+[5] }
+[5] 
+[5] Node.js v24.13.0
+[5] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[0] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[1] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[2] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[3] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[6] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[7] npm run dev:frontend exited with code 4294967295
+[4] [32m[nodemon] restarting due to changes...[39m
+[4] [32m[nodemon] starting `node comment-service/index.js`[39m
+[6] [32m[nodemon] restarting due to changes...[39m
+[6] [32m[nodemon] starting `node notification-service/index.js`[39m
+[3] [32m[nodemon] restarting due to changes...[39m
+[3] [32m[nodemon] starting `node post-service/index.js`[39m
+[2] [32m[nodemon] restarting due to changes...[39m
+[2] [32m[nodemon] starting `node user-service/index.js`[39m
+[0] [32m[nodemon] restarting due to changes...[39m
+[0] [32m[nodemon] starting `node api-gateway/index.js`[39m
+[5] [32m[nodemon] restarting due to changes...[39m
+[1] [32m[nodemon] restarting due to changes...[39m
+[5] [32m[nodemon] starting `node like-service/index.js`[39m
+[1] [32m[nodemon] starting `node auth-service/index.js`[39m
+[0] API Gateway running on port 3000
+[0] RabbitMQ Connected
+[0] User connected: U7hahWbaKXn3cuIPAAAB
+[0] Registered user 69d9060896e45553772d1ce5 to socket U7hahWbaKXn3cuIPAAAB
+[6] Notification Service running on port 3006
+[6] [notificationDB] MongoDB Connected: localhost
+[2] User Service running on port 3002
+[4] Comment Service running on port 3004
+[2] [userDB] MongoDB Connected: localhost
+[4] [commentDB] MongoDB Connected: localhost
+[1] Auth Service running on port 3001
+[1] [authDB] MongoDB Connected: localhost
+[4] RabbitMQ Connected
+[6] RabbitMQ Connected
+[2] RabbitMQ Connected
+[5] Like Service running on port 3005
+[5] [likeDB] MongoDB Connected: localhost
+[5] Redis Client Connected
+[5] RabbitMQ Connected
+[5] Like Worker is listening for persistence jobs...
+[3] Post Service running on port 3003
+[3] [postDB] MongoDB Connected: localhost
+[3] Redis Client Connected
+[3] RabbitMQ Connected
+[0] (node:22832) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+[0] (Use `node --trace-deprecation ...` to show where the warning was created)
+[0] User connected: _FnZJa0mPm7Y8_-eAAAE
+[0] Registered user 69d9060896e45553772d1ce5 to socket _FnZJa0mPm7Y8_-eAAAE
+[3] Error: ENOENT: no such file or directory, open 'C:\Users\vansh\Desktop\Bloggs\public\uploads\1775831143753-494434077.png'
+[6] [32m[nodemon] restarting due to changes...[39m
+[2] [32m[nodemon] restarting due to changes...[39m
+[5] [32m[nodemon] restarting due to changes...[39m
+[3] [32m[nodemon] restarting due to changes...[39m
+[1] [32m[nodemon] restarting due to changes...[39m
+[0] [32m[nodemon] restarting due to changes...[39m
+[4] [32m[nodemon] restarting due to changes...[39m
+[6] [32m[nodemon] restarting due to changes...[39m
+[3] [32m[nodemon] restarting due to changes...[39m
+[6] [32m[nodemon] restarting due to changes...[39m
+[0] [32m[nodemon] restarting due to changes...[39m
+[2] [32m[nodemon] restarting due to changes...[39m
+[5] [32m[nodemon] restarting due to changes...[39m
+[4] [32m[nodemon] restarting due to changes...[39m
+[4] [32m[nodemon] restarting due to changes...[39m
+[1] [32m[nodemon] restarting due to changes...[39m
+[6] [32m[nodemon] starting `node notification-service/index.js`[39m
+[0] [32m[nodemon] starting `node api-gateway/index.js`[39m
+[4] [32m[nodemon] starting `node comment-service/index.js`[39m
+[5] [32m[nodemon] starting `node like-service/index.js`[39m
+[1] [32m[nodemon] starting `node auth-service/index.js`[39m
+[2] [32m[nodemon] starting `node user-service/index.js`[39m
+[3] [32m[nodemon] starting `node post-service/index.js`[39m
+[0] API Gateway running on port 3000
+[0] RabbitMQ Connected
+[0] User connected: Fe1g6YooZUSJ5k9ZAAAB
+[0] Registered user 69d9060896e45553772d1ce5 to socket Fe1g6YooZUSJ5k9ZAAAB
+[4] node:events:486
+[4]       throw er; // Unhandled 'error' event
+[4]       ^
+[4] 
+[4] Error: listen EADDRINUSE: address already in use :::3004
+[4]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[4]     at listenInCluster (node:net:1997:12)
+[4]     at Server.listen (node:net:2102:7)
+[4]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[4]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\comment-service\index.js:19:5)
+[4]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[4]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[4]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[4]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[4]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[4] Emitted 'error' event on Server instance at:
+[4]     at emitErrorNT (node:net:1976:8)
+[4]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[4]   code: 'EADDRINUSE',
+[4]   errno: -4091,
+[4]   syscall: 'listen',
+[4]   address: '::',
+[4]   port: 3004
+[4] }
+[4] 
+[4] Node.js v24.13.0
+[2] User Service running on port 3002
+[2] [userDB] MongoDB Connected: localhost
+[4] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[6] node:events:486
+[6]       throw er; // Unhandled 'error' event
+[6]       ^
+[6] 
+[6] Error: listen EADDRINUSE: address already in use :::3006
+[6]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[6]     at listenInCluster (node:net:1997:12)
+[6]     at Server.listen (node:net:2102:7)
+[6]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[6]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\notification-service\index.js:112:5)
+[6]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[6]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[6]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[6]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[6]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[6] Emitted 'error' event on Server instance at:
+[6]     at emitErrorNT (node:net:1976:8)
+[6]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[6]   code: 'EADDRINUSE',
+[6]   errno: -4091,
+[6]   syscall: 'listen',
+[6]   address: '::',
+[6]   port: 3006
+[6] }
+[6] 
+[6] Node.js v24.13.0
+[6] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[2] RabbitMQ Connected
+[1] node:events:486
+[1]       throw er; // Unhandled 'error' event
+[1]       ^
+[1] 
+[1] Error: listen EADDRINUSE: address already in use :::3001
+[1]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[1]     at listenInCluster (node:net:1997:12)
+[1]     at Server.listen (node:net:2102:7)
+[1]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[1]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\auth-service\index.js:21:5)
+[1]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[1]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[1]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[1]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[1]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[1] Emitted 'error' event on Server instance at:
+[1]     at emitErrorNT (node:net:1976:8)
+[1]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[1]   code: 'EADDRINUSE',
+[1]   errno: -4091,
+[1]   syscall: 'listen',
+[1]   address: '::',
+[1]   port: 3001
+[1] }
+[1] 
+[1] Node.js v24.13.0
+[1] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[5] Like Service running on port 3005
+[5] [likeDB] MongoDB Connected: localhost
+[5] Redis Client Connected
+[5] RabbitMQ Connected
+[5] Like Worker is listening for persistence jobs...
+[3] Post Service running on port 3003
+[3] [postDB] MongoDB Connected: localhost
+[3] Redis Client Connected
+[3] RabbitMQ Connected
+[6] [32m[nodemon] restarting due to changes...[39m
+[6] [32m[nodemon] starting `node notification-service/index.js`[39m
+[5] [32m[nodemon] restarting due to changes...[39m
+[0] [32m[nodemon] restarting due to changes...[39m
+[1] [32m[nodemon] restarting due to changes...[39m
+[1] [32m[nodemon] starting `node auth-service/index.js`[39m
+[2] [32m[nodemon] restarting due to changes...[39m
+[3] [32m[nodemon] restarting due to changes...[39m
+[4] [32m[nodemon] restarting due to changes...[39m
+[4] [32m[nodemon] starting `node comment-service/index.js`[39m
+[1] [32m[nodemon] restarting due to changes...[39m
+[2] [32m[nodemon] restarting due to changes...[39m
+[6] [32m[nodemon] restarting due to changes...[39m
+[5] [32m[nodemon] restarting due to changes...[39m
+[0] [32m[nodemon] restarting due to changes...[39m
+[3] [32m[nodemon] restarting due to changes...[39m
+[3] [32m[nodemon] restarting due to changes...[39m
+[6] [32m[nodemon] restarting due to changes...[39m
+[3] [32m[nodemon] starting `node post-service/index.js`[39m
+[0] [32m[nodemon] starting `node api-gateway/index.js`[39m
+[5] [32m[nodemon] starting `node like-service/index.js`[39m
+[2] [32m[nodemon] starting `node user-service/index.js`[39m
+[1] [32m[nodemon] starting `node auth-service/index.js`[39m
+[6] [32m[nodemon] starting `node notification-service/index.js`[39m
+[0] node:events:486
+[0]       throw er; // Unhandled 'error' event
+[0]       ^
+[0] 
+[0] Error: listen EADDRINUSE: address already in use :::3000
+[0]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[0]     at listenInCluster (node:net:1997:12)
+[0]     at Server.listen (node:net:2102:7)
+[0]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\api-gateway\index.js:73:8)
+[0]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[0]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[0]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[0]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[0]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[0]     at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+[0] Emitted 'error' event on Server instance at:
+[0]     at emitErrorNT (node:net:1976:8)
+[0]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[0]   code: 'EADDRINUSE',
+[0]   errno: -4091,
+[0]   syscall: 'listen',
+[0]   address: '::',
+[0]   port: 3000
+[0] }
+[0] 
+[0] Node.js v24.13.0
+[0] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[4] Comment Service running on port 3004
+[4] [commentDB] MongoDB Connected: localhost
+[4] RabbitMQ Connected
+[6] Notification Service running on port 3006
+[6] [notificationDB] MongoDB Connected: localhost
+[2] node:events:486
+[2]       throw er; // Unhandled 'error' event
+[2]       ^
+[2] 
+[2] Error: listen EADDRINUSE: address already in use :::3002
+[2]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[2]     at listenInCluster (node:net:1997:12)
+[2]     at Server.listen (node:net:2102:7)
+[2]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[2]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\user-service\index.js:20:5)
+[2]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[2]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[2]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[2]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[2]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[2] Emitted 'error' event on Server instance at:
+[2]     at emitErrorNT (node:net:1976:8)
+[2]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[2]   code: 'EADDRINUSE',
+[2]   errno: -4091,
+[2]   syscall: 'listen',
+[2]   address: '::',
+[2]   port: 3002
+[2] }
+[2] 
+[2] Node.js v24.13.0
+[6] RabbitMQ Connected
+[2] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[1] node:events:486
+[1]       throw er; // Unhandled 'error' event
+[1]       ^
+[1] 
+[1] Error: listen EADDRINUSE: address already in use :::3001
+[1]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[1]     at listenInCluster (node:net:1997:12)
+[1]     at Server.listen (node:net:2102:7)
+[1]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[1]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\auth-service\index.js:21:5)
+[1]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[1]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[1]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[1]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[1]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[1] Emitted 'error' event on Server instance at:
+[1]     at emitErrorNT (node:net:1976:8)
+[1]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[1]   code: 'EADDRINUSE',
+[1]   errno: -4091,
+[1]   syscall: 'listen',
+[1]   address: '::',
+[1]   port: 3001
+[1] }
+[1] 
+[1] Node.js v24.13.0
+[1] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[5] Like Service running on port 3005
+[5] [likeDB] MongoDB Connected: localhost
+[5] Redis Client Connected
+[5] RabbitMQ Connected
+[5] Like Worker is listening for persistence jobs...
+[3] Post Service running on port 3003
+[3] [postDB] MongoDB Connected: localhost
+[3] Redis Client Connected
+[3] RabbitMQ Connected
+[2] [32m[nodemon] restarting due to changes...[39m
+[2] [32m[nodemon] starting `node user-service/index.js`[39m
+[6] [32m[nodemon] restarting due to changes...[39m
+[5] [32m[nodemon] restarting due to changes...[39m
+[3] [32m[nodemon] restarting due to changes...[39m
+[1] [32m[nodemon] restarting due to changes...[39m
+[1] [32m[nodemon] starting `node auth-service/index.js`[39m
+[4] [32m[nodemon] restarting due to changes...[39m
+[0] [32m[nodemon] restarting due to changes...[39m
+[0] [32m[nodemon] starting `node api-gateway/index.js`[39m
+[3] [32m[nodemon] restarting due to changes...[39m
+[0] [32m[nodemon] restarting due to changes...[39m
+[4] [32m[nodemon] restarting due to changes...[39m
+[5] [32m[nodemon] restarting due to changes...[39m
+[6] [32m[nodemon] restarting due to changes...[39m
+[2] [32m[nodemon] restarting due to changes...[39m
+[1] [32m[nodemon] restarting due to changes...[39m
+[4] [32m[nodemon] starting `node comment-service/index.js`[39m
+[0] [32m[nodemon] starting `node api-gateway/index.js`[39m
+[2] [32m[nodemon] starting `node user-service/index.js`[39m
+[6] [32m[nodemon] starting `node notification-service/index.js`[39m
+[3] [32m[nodemon] starting `node post-service/index.js`[39m
+[5] [32m[nodemon] starting `node like-service/index.js`[39m
+[1] [32m[nodemon] starting `node auth-service/index.js`[39m
+[0] node:events:486
+[0]       throw er; // Unhandled 'error' event
+[0]       ^
+[0] 
+[0] Error: listen EADDRINUSE: address already in use :::3000
+[0]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[0]     at listenInCluster (node:net:1997:12)
+[0]     at Server.listen (node:net:2102:7)
+[0]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\api-gateway\index.js:73:8)
+[0]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[0]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[0]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[0]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[0]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[0]     at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+[0] Emitted 'error' event on Server instance at:
+[0]     at emitErrorNT (node:net:1976:8)
+[0]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[0]   code: 'EADDRINUSE',
+[0]   errno: -4091,
+[0]   syscall: 'listen',
+[0]   address: '::',
+[0]   port: 3000
+[0] }
+[0] 
+[0] Node.js v24.13.0
+[0] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[2] node:events:486
+[2]       throw er; // Unhandled 'error' event
+[2]       ^
+[2] 
+[2] Error: listen EADDRINUSE: address already in use :::3002
+[2]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[2]     at listenInCluster (node:net:1997:12)
+[2]     at Server.listen (node:net:2102:7)
+[2]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[2]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\user-service\index.js:20:5)
+[2]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[2]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[2]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[2]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[2]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[2] Emitted 'error' event on Server instance at:
+[2]     at emitErrorNT (node:net:1976:8)
+[2]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[2]   code: 'EADDRINUSE',
+[2]   errno: -4091,
+[2]   syscall: 'listen',
+[2]   address: '::',
+[2]   port: 3002
+[2] }
+[2] 
+[2] Node.js v24.13.0
+[2] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[6] node:events:486
+[6]       throw er; // Unhandled 'error' event
+[6]       ^
+[6] 
+[6] Error: listen EADDRINUSE: address already in use :::3006
+[6]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[6]     at listenInCluster (node:net:1997:12)
+[6]     at Server.listen (node:net:2102:7)
+[6]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[6]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\notification-service\index.js:112:5)
+[6]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[6]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[6]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[6]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[6]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[6] Emitted 'error' event on Server instance at:
+[6]     at emitErrorNT (node:net:1976:8)
+[6]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[6]   code: 'EADDRINUSE',
+[6]   errno: -4091,
+[6]   syscall: 'listen',
+[6]   address: '::',
+[6]   port: 3006
+[6] }
+[6] 
+[6] Node.js v24.13.0
+[4] node:events:486
+[4]       throw er; // Unhandled 'error' event
+[4]       ^
+[4] 
+[4] Error: listen EADDRINUSE: address already in use :::3004
+[4]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[4]     at listenInCluster (node:net:1997:12)
+[4]     at Server.listen (node:net:2102:7)
+[4]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[4]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\comment-service\index.js:19:5)
+[4]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[4]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[4]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[4]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[4]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[4] Emitted 'error' event on Server instance at:
+[4]     at emitErrorNT (node:net:1976:8)
+[4]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[4]   code: 'EADDRINUSE',
+[4]   errno: -4091,
+[4]   syscall: 'listen',
+[4]   address: '::',
+[4]   port: 3004
+[4] }
+[4] 
+[4] Node.js v24.13.0
+[6] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[4] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[1] node:events:486
+[1]       throw er; // Unhandled 'error' event
+[1]       ^
+[1] 
+[1] Error: listen EADDRINUSE: address already in use :::3001
+[1]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[1]     at listenInCluster (node:net:1997:12)
+[1]     at Server.listen (node:net:2102:7)
+[1]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[1]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\auth-service\index.js:21:5)
+[1]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[1]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[1]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[1]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[1]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[1] Emitted 'error' event on Server instance at:
+[1]     at emitErrorNT (node:net:1976:8)
+[1]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[1]   code: 'EADDRINUSE',
+[1]   errno: -4091,
+[1]   syscall: 'listen',
+[1]   address: '::',
+[1]   port: 3001
+[1] }
+[1] 
+[1] Node.js v24.13.0
+[1] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[3] Post Service running on port 3003
+[3] [postDB] MongoDB Connected: localhost
+[5] Like Service running on port 3005
+[3] Redis Client Connected
+[5] [likeDB] MongoDB Connected: localhost
+[5] Redis Client Connected
+[3] RabbitMQ Connected
+[5] RabbitMQ Connected
+[5] Like Worker is listening for persistence jobs...
+[2] [32m[nodemon] restarting due to changes...[39m
+[2] [32m[nodemon] starting `node user-service/index.js`[39m
+[4] [32m[nodemon] restarting due to changes...[39m
+[4] [32m[nodemon] starting `node comment-service/index.js`[39m
+[1] [32m[nodemon] restarting due to changes...[39m
+[1] [32m[nodemon] starting `node auth-service/index.js`[39m
+[5] [32m[nodemon] restarting due to changes...[39m
+[0] [32m[nodemon] restarting due to changes...[39m
+[0] [32m[nodemon] starting `node api-gateway/index.js`[39m
+[3] [32m[nodemon] restarting due to changes...[39m
+[6] [32m[nodemon] restarting due to changes...[39m
+[6] [32m[nodemon] starting `node notification-service/index.js`[39m
+[2] [32m[nodemon] restarting due to changes...[39m
+[0] [32m[nodemon] restarting due to changes...[39m
+[4] [32m[nodemon] restarting due to changes...[39m
+[1] [32m[nodemon] restarting due to changes...[39m
+[3] [32m[nodemon] restarting due to changes...[39m
+[5] [32m[nodemon] restarting due to changes...[39m
+[5] [32m[nodemon] restarting due to changes...[39m
+[1] [32m[nodemon] restarting due to changes...[39m
+[4] [32m[nodemon] restarting due to changes...[39m
+[0] [32m[nodemon] restarting due to changes...[39m
+[5] [32m[nodemon] starting `node like-service/index.js`[39m
+[1] [32m[nodemon] starting `node auth-service/index.js`[39m
+[0] [32m[nodemon] starting `node api-gateway/index.js`[39m
+[4] [32m[nodemon] starting `node comment-service/index.js`[39m
+[3] [32m[nodemon] starting `node post-service/index.js`[39m
+[2] [32m[nodemon] starting `node user-service/index.js`[39m
+[0] API Gateway running on port 3000
+[0] RabbitMQ Connected
+[6] Notification Service running on port 3006
+[6] [notificationDB] MongoDB Connected: localhost
+[6] RabbitMQ Connected
+[0] User connected: x4j_Dk1E958rgvpjAAAB
+[0] Registered user 69d9060896e45553772d1ce5 to socket x4j_Dk1E958rgvpjAAAB
+[4] node:events:486
+[4]       throw er; // Unhandled 'error' event
+[4]       ^
+[4] 
+[4] Error: listen EADDRINUSE: address already in use :::3004
+[4]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[4]     at listenInCluster (node:net:1997:12)
+[4]     at Server.listen (node:net:2102:7)
+[4]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[4]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\comment-service\index.js:19:5)
+[4]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[4]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[4]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[4]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[4]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[4] Emitted 'error' event on Server instance at:
+[4]     at emitErrorNT (node:net:1976:8)
+[4]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[4]   code: 'EADDRINUSE',
+[4]   errno: -4091,
+[4]   syscall: 'listen',
+[4]   address: '::',
+[4]   port: 3004
+[4] }
+[4] 
+[4] Node.js v24.13.0
+[2] node:events:486
+[2]       throw er; // Unhandled 'error' event
+[2]       ^
+[2] 
+[2] Error: listen EADDRINUSE: address already in use :::3002
+[2]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[2]     at listenInCluster (node:net:1997:12)
+[2]     at Server.listen (node:net:2102:7)
+[2]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[2]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\user-service\index.js:20:5)
+[2]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[2]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[2]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[2]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[2]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[2] Emitted 'error' event on Server instance at:
+[2]     at emitErrorNT (node:net:1976:8)
+[2]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[2]   code: 'EADDRINUSE',
+[2]   errno: -4091,
+[2]   syscall: 'listen',
+[2]   address: '::',
+[2]   port: 3002
+[2] }
+[2] 
+[2] Node.js v24.13.0
+[4] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[2] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[1] node:events:486
+[1]       throw er; // Unhandled 'error' event
+[1]       ^
+[1] 
+[1] Error: listen EADDRINUSE: address already in use :::3001
+[1]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[1]     at listenInCluster (node:net:1997:12)
+[1]     at Server.listen (node:net:2102:7)
+[1]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[1]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\auth-service\index.js:21:5)
+[1]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[1]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[1]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[1]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[1]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[1] Emitted 'error' event on Server instance at:
+[1]     at emitErrorNT (node:net:1976:8)
+[1]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[1]   code: 'EADDRINUSE',
+[1]   errno: -4091,
+[1]   syscall: 'listen',
+[1]   address: '::',
+[1]   port: 3001
+[1] }
+[1] 
+[1] Node.js v24.13.0
+[1] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[5] node:events:486
+[5]       throw er; // Unhandled 'error' event
+[5]       ^
+[5] 
+[5] Error: listen EADDRINUSE: address already in use :::3005
+[5]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[5]     at listenInCluster (node:net:1997:12)
+[5]     at Server.listen (node:net:2102:7)
+[5]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[5]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\like-service\index.js:37:5)
+[5]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[5]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[5]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[5]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[5]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[5] Emitted 'error' event on Server instance at:
+[5]     at emitErrorNT (node:net:1976:8)
+[5]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[5]   code: 'EADDRINUSE',
+[5]   errno: -4091,
+[5]   syscall: 'listen',
+[5]   address: '::',
+[5]   port: 3005
+[5] }
+[5] 
+[5] Node.js v24.13.0
+[5] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[3] node:events:486
+[3]       throw er; // Unhandled 'error' event
+[3]       ^
+[3] 
+[3] Error: listen EADDRINUSE: address already in use :::3003
+[3]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[3]     at listenInCluster (node:net:1997:12)
+[3]     at Server.listen (node:net:2102:7)
+[3]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[3]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\post-service\index.js:32:5)
+[3]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[3]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[3]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[3]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[3]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[3] Emitted 'error' event on Server instance at:
+[3]     at emitErrorNT (node:net:1976:8)
+[3]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[3]   code: 'EADDRINUSE',
+[3]   errno: -4091,
+[3]   syscall: 'listen',
+[3]   address: '::',
+[3]   port: 3003
+[3] }
+[3] 
+[3] Node.js v24.13.0
+[3] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[0] (node:12052) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+[0] (Use `node --trace-deprecation ...` to show where the warning was created)
+[1] [32m[nodemon] restarting due to changes...[39m
+[1] [32m[nodemon] starting `node auth-service/index.js`[39m
+[6] [32m[nodemon] restarting due to changes...[39m
+[2] [32m[nodemon] restarting due to changes...[39m
+[2] [32m[nodemon] starting `node user-service/index.js`[39m
+[0] [32m[nodemon] restarting due to changes...[39m
+[5] [32m[nodemon] restarting due to changes...[39m
+[5] [32m[nodemon] starting `node like-service/index.js`[39m
+[3] [32m[nodemon] restarting due to changes...[39m
+[3] [32m[nodemon] starting `node post-service/index.js`[39m
+[4] [32m[nodemon] restarting due to changes...[39m
+[4] [32m[nodemon] starting `node comment-service/index.js`[39m
+[0] [32m[nodemon] starting `node api-gateway/index.js`[39m
+[6] [32m[nodemon] starting `node notification-service/index.js`[39m
+[0] node:events:486
+[0]       throw er; // Unhandled 'error' event
+[0]       ^
+[0] 
+[0] Error: listen EADDRINUSE: address already in use :::3000
+[0]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[0]     at listenInCluster (node:net:1997:12)
+[0]     at Server.listen (node:net:2102:7)
+[0]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\api-gateway\index.js:73:8)
+[0]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[0]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[0]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[0]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[0]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[0]     at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+[0] Emitted 'error' event on Server instance at:
+[0]     at emitErrorNT (node:net:1976:8)
+[0]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[0]   code: 'EADDRINUSE',
+[0]   errno: -4091,
+[0]   syscall: 'listen',
+[0]   address: '::',
+[0]   port: 3000
+[0] }
+[0] 
+[0] Node.js v24.13.0
+[0] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[4] node:events:486
+[4]       throw er; // Unhandled 'error' event
+[4]       ^
+[4] 
+[4] Error: listen EADDRINUSE: address already in use :::3004
+[4]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[4]     at listenInCluster (node:net:1997:12)
+[4]     at Server.listen (node:net:2102:7)
+[4]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[4]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\comment-service\index.js:19:5)
+[4]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[4]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[4]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[4]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[4]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[4] Emitted 'error' event on Server instance at:
+[4]     at emitErrorNT (node:net:1976:8)
+[4]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[4]   code: 'EADDRINUSE',
+[4]   errno: -4091,
+[4]   syscall: 'listen',
+[4]   address: '::',
+[4]   port: 3004
+[4] }
+[4] 
+[4] Node.js v24.13.0
+[1] Auth Service running on port 3001
+[4] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[2] User Service running on port 3002
+[1] [authDB] MongoDB Connected: localhost
+[2] [userDB] MongoDB Connected: localhost
+[2] RabbitMQ Connected
+[6] node:events:486
+[6]       throw er; // Unhandled 'error' event
+[6]       ^
+[6] 
+[6] Error: listen EADDRINUSE: address already in use :::3006
+[6]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[6]     at listenInCluster (node:net:1997:12)
+[6]     at Server.listen (node:net:2102:7)
+[6]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[6]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\notification-service\index.js:112:5)
+[6]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[6]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[6]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[6]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[6]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[6] Emitted 'error' event on Server instance at:
+[6]     at emitErrorNT (node:net:1976:8)
+[6]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[6]   code: 'EADDRINUSE',
+[6]   errno: -4091,
+[6]   syscall: 'listen',
+[6]   address: '::',
+[6]   port: 3006
+[6] }
+[6] 
+[6] Node.js v24.13.0
+[6] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[5] node:events:486
+[5]       throw er; // Unhandled 'error' event
+[5]       ^
+[5] 
+[5] Error: listen EADDRINUSE: address already in use :::3005
+[5]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[5]     at listenInCluster (node:net:1997:12)
+[5]     at Server.listen (node:net:2102:7)
+[5]     at app.listen (C:\Users\vansh\Desktop\Bloggs\node_modules\express\lib\application.js:635:24)
+[5]     at Object.<anonymous> (C:\Users\vansh\Desktop\Bloggs\like-service\index.js:37:5)
+[5]     at Module._compile (node:internal/modules/cjs/loader:1761:14)
+[5]     at Object..js (node:internal/modules/cjs/loader:1893:10)
+[5]     at Module.load (node:internal/modules/cjs/loader:1481:32)
+[5]     at Module._load (node:internal/modules/cjs/loader:1300:12)
+[5]     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+[5] Emitted 'error' event on Server instance at:
+[5]     at emitErrorNT (node:net:1976:8)
+[5]     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+[5]   code: 'EADDRINUSE',
+[5]   errno: -4091,
+[5]   syscall: 'listen',
+[5]   address: '::',
+[5]   port: 3005
+[5] }
+[5] 
+[5] Node.js v24.13.0
+[5] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[3] Post Service running on port 3003
+[3] [postDB] MongoDB Connected: localhost
+[3] Redis Client Connected
+[3] RabbitMQ Connected
+[3] Published event to domain_events:post.created
+[3] Error: ENOENT: no such file or directory, open 'C:\Users\vansh\Desktop\Bloggs\public\uploads\1775831666355-882857960.png'

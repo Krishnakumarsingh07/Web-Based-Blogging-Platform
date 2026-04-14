@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --color-primary-50: #f0f9ff;
+  --color-primary-100: #e0f2fe;
+  --color-primary-500: #0ea5e9;
+  --color-primary-600: #0284c7;
+  --color-primary-900: #0c4a6e;
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-500 transition-colors shadow-md hover:shadow-lg focus:ring focus:ring-primary-100 outline-none;
+  }
+  .input-field {
+    @apply w-full px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all;
+  }
+  .card {
+    @apply bg-white border border-slate-100 rounded-xl shadow-sm hover:shadow-md transition-shadow;
+  }
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
