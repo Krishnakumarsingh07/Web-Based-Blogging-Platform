@@ -8,17 +8,34 @@ const { addComment, getCommentsByPost } = require('./controllers/commentControll
 const { startCommentWorker } = require('./workers/commentWorker');
 
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
 app.use(cors());
 
 const setup = async () => {
-  await connectDB('commentDB');
-  await initRedis();
-  await connectRabbitMQ();
-  await startCommentWorker();
+  try {
+    await connectDB('commentDB');
+    await initRedis();
+    await connectRabbitMQ();
+    await startCommentWorker();
+  } catch (error) {
+    console.error('Fatal: Failed to initialize Comment Service:', error);
+    process.exit(1);
+  }
 };
 
-setup();
+setup().catch(error => {
+  console.error('Fatal: Setup failed:', error);
+  process.exit(1);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('Unhandled Rejection at:', promise, 'reason:', reason);
+});
+
+process.on('uncaughtException', (error) => {
+  console.error('Uncaught Exception:', error);
+  process.exit(1);
+});
 
 app.post('/', verifyToken, addComment);
 app.get('/post/:postId', getCommentsByPost);

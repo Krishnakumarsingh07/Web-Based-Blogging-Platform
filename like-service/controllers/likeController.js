@@ -1,11 +1,17 @@
 const { redisClient } = require('../../shared/utils/redis');
 const { publishToExchange } = require('../../shared/utils/rabbitmq');
+const { isValidObjectId } = require('../../shared/utils/validation');
 
 const toggleLike = async (req, res) => {
   try {
     const { postId } = req.params;
     const userId = req.user.id;
     const userName = req.user.username || `user_${userId.substring(0, 6)}`;
+    
+    // Validate postId
+    if (!isValidObjectId(postId)) {
+      return res.status(400).json({ message: 'Invalid post ID format' });
+    }
     
     // Assuming target user id is passed
     const targetUserId = req.body.postAuthorId || null;
@@ -55,6 +61,12 @@ const toggleLike = async (req, res) => {
 const getLikeCount = async (req, res) => {
   try {
     const { postId } = req.params;
+    
+    // Validate postId
+    if (!isValidObjectId(postId)) {
+      return res.status(400).json({ message: 'Invalid post ID format' });
+    }
+    
     const count = await redisClient.sCard(`post:${postId}:likes`);
     
     let userHasLiked = false;

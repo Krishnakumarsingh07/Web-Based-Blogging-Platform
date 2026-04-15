@@ -8,16 +8,34 @@ const { toggleLike, getLikeCount } = require('./controllers/likeController');
 const { startWorker } = require('./workers/likeWorker');
 
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
 app.use(cors());
 
 const setup = async () => {
-    await connectDB('likeDB');
-    await initRedis();
-    await connectRabbitMQ();
-    await startWorker();
+    try {
+        await connectDB('likeDB');
+        await initRedis();
+        await connectRabbitMQ();
+        await startWorker();
+    } catch (error) {
+        console.error('Fatal: Failed to initialize Like Service:', error);
+        process.exit(1);
+    }
 };
-setup();
+
+setup().catch(error => {
+    console.error('Fatal: Setup failed:', error);
+    process.exit(1);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+    console.error('Unhandled Rejection at:', promise, 'reason:', reason);
+});
+
+process.on('uncaughtException', (error) => {
+    console.error('Uncaught Exception:', error);
+    process.exit(1);
+});
 
 // Optional JWT parsing for get like count, if token provided
 const parseUser = (req, res, next) => {

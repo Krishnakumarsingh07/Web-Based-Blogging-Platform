@@ -1,6 +1,7 @@
 const Comment = require('../models/Comment');
 const { getChannel, publishToExchange } = require('../../shared/utils/rabbitmq');
 const { redisClient } = require('../../shared/utils/redis');
+const { isValidObjectId, isValidStringLength } = require('../../shared/utils/validation');
 
 const startCommentWorker = async () => {
   try {
@@ -14,12 +15,36 @@ const startCommentWorker = async () => {
 
     channel.consume(q.queue, async (msg) => {
       if (msg) {
-        const payload = JSON.parse(msg.content.toString());
-        
         try {
+          const payload = JSON.parse(msg.content.toString());
+          
+          // Validate payload
+          if (!payload.postId || !payload.content || !payload.authorId) {
+            console.warn('[Comment Worker] Received payload with missing required fields:', payload);
+            channel.ack(msg);
+            return;
+          }
+          
+          if (!isValidObjectId(payload.postId)) {
+            console.warn('[Comment Worker] Invalid postId format:', payload.postId);
+            channel.ack(msg);
+            return;
+          }
+          
+          if (!isValidStringLength(payload.content, 1, 5000)) {
+            console.warn('[Comment Worker] Invalid content length:', payload.content.length);
+            channel.ack(msg);
+            return;
+          }
+          
+          if (payload.parentCommentId && !isValidObjectId(payload.parentCommentId)) {
+            console.warn('[Comment Worker] Invalid parentCommentId format:', payload.parentCommentId);
+            channel.ack(msg);
+            return;
+          }
+          
           // Add an artificial 3-second delay to physically see the message in the queue
           console.log(`[Worker] Received comment from ${payload.authorName}. Simulating 3s processing delay...`);
-          console.log(`This is the payload in rabbitMQ ${payload}`);
           await new Promise(resolve => setTimeout(resolve, 3000));
 
           // 1. Persist to database
@@ -27,7 +52,7 @@ const startCommentWorker = async () => {
             postId: payload.postId,
             content: payload.content,
             authorId: payload.authorId,
-            authorName: payload.authorName,
+            authorName: payload.authorName || '',
             parentCommentId: payload.parentCommentId || null
           });
 
@@ -41,7 +66,7 @@ const startCommentWorker = async () => {
               postId: payload.postId,
               targetUserId: payload.targetUserId,
               actorId: payload.authorId,
-              actorName: payload.authorName,
+              actorName: payload.authorName || '',
               content: payload.content.substring(0, 50),
               timestamp: new Date()
             });
@@ -52,7 +77,6 @@ const startCommentWorker = async () => {
           await redisClient.del(redisKey);
 
           // 4. Publish to realtime notifications for WebSocket delivery
-         
           try {
             const channel = getChannel();
             channel.publish('realtime_notifications', '', Buffer.from(JSON.stringify({

@@ -63,24 +63,52 @@ const setupRabbitMQ = async () => {
 
     channel.consume(q.queue, (msg) => {
       if (msg) {
-        const payload = JSON.parse(msg.content.toString());
-        console.log(`The Payload in the QUEUE Is :`, payload);
+        try {
+          const payload = JSON.parse(msg.content.toString());
+          if (!payload || !payload.targetUserId) {
+            console.warn('[Gateway] Received notification with missing targetUserId');
+            channel.ack(msg);
+            return;
+          }
+          
+          console.log(`The Payload in the QUEUE Is :`, payload);
 
-        // Find if target user is online
-        const targetSocket = connectedUsers.get(payload.targetUserId);
-        if (targetSocket) {
-          io.to(targetSocket).emit('notification', payload);
+          // Find if target user is online
+          const targetSocket = connectedUsers.get(payload.targetUserId);
+          if (targetSocket) {
+            io.to(targetSocket).emit('notification', payload);
+          }
+
+          channel.ack(msg);
+        } catch (error) {
+          console.error('[Gateway] Error processing notification message:', error.message);
+          channel.ack(msg); // Acknowledge to avoid queue blockage
         }
-
-        channel.ack(msg);
       }
     });
   } catch (error) {
     console.error('Failed to setup RabbitMQ in Gateway', error);
+    // Retry connection after 5 seconds
+    setTimeout(setupRabbitMQ, 5000);
   }
 };
 
 setupRabbitMQ();
+
+// Global error handlers
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('[Gateway] Unhandled Rejection at:', promise, 'reason:', reason);
+});
+
+process.on('uncaughtException', (error) => {
+  console.error('[Gateway] Uncaught Exception:', error);
+  process.exit(1);
+});
+
+// Handle socket.io errors
+io.on('error', (error) => {
+  console.error('[Gateway] Socket.io Error:', error);
+});
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {

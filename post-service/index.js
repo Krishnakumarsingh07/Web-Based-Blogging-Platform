@@ -9,7 +9,7 @@ const { initRedis } = require('../shared/utils/redis');
 const { createPost, getRecentPosts, getPostById, updatePost, deletePost } = require('./controllers/postController');
 
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
 app.use(cors());
 // app.use('/uploads', express.static('uploads'));
 
@@ -42,16 +42,24 @@ const consumeLikeEvents = async () => {
 
         channel.consume(queue, async (msg) => {
             if (msg !== null) {
-                const data = JSON.parse(msg.content.toString());
-                const { action, postId } = data;
-
-                console.log(`[Post Service] Received like event: ${action} for post ${postId}`);
-
                 try {
-                    const inc = action === 'LIKE' ? 1 : -1;
-                    await Post.findByIdAndUpdate(postId, { $inc: { likesCount: inc } });
+                    const data = JSON.parse(msg.content.toString());
+                    const { action, postId } = data;
+
+                    console.log(`[Post Service] Received like event: ${action} for post ${postId}`);
+
+                    if (!action || !postId) {
+                        console.warn('[Like Consumer] Missing action or postId in message');
+                        channel.ack(msg);
+                        return;
+                    }
+
+                    const inc = action === 'LIKE' ? 1 : action === 'UNLIKE' ? -1 : 0;
+                    if (inc !== 0) {
+                        await Post.findByIdAndUpdate(postId, { $inc: { likesCount: inc } });
+                    }
                 } catch (err) {
-                    console.error('Error updating likesCount:', err);
+                    console.error('Error processing like event:', err);
                 }
 
                 channel.ack(msg);
@@ -59,17 +67,38 @@ const consumeLikeEvents = async () => {
         });
     } catch (error) {
         console.error('Error setting up like consumer:', error);
+        throw error;
     }
 };
 
 // Initialize infrastructure
 const setup = async () => {
-    await connectDB('postDB');
-    await initRedis();
-    await connectRabbitMQ();
-    consumeLikeEvents();
+    try {
+        await connectDB('postDB');
+        await initRedis();
+        await connectRabbitMQ();
+        await consumeLikeEvents();
+    } catch (error) {
+        console.error('Fatal: Failed to initialize Post Service:', error);
+        process.exit(1);
+    }
 };
-setup();
+
+// Start setup and handle errors
+setup().catch(error => {
+    console.error('Fatal: Setup failed:', error);
+    process.exit(1)
+});
+
+// Global error handlers
+process.on('unhandledRejection', (reason, promise) => {
+    console.error('Unhandled Rejection at:', promise, 'reason:', reason);
+});
+
+process.on('uncaughtException', (error) => {
+    console.error('Uncaught Exception:', error);
+    process.exit(1);
+});
 
 app.use('/upload', require('./routes/uploadRoutes'));
 app.post('/', verifyToken, requireAuthor, createPost);

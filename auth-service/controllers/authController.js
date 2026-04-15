@@ -4,6 +4,15 @@ const jwt = require('jsonwebtoken');
 const nodemailer = require('nodemailer');
 const bcrypt = require('bcryptjs');
 const axios = require('axios');
+const {
+  isValidEmail,
+  isValidUsername,
+  isValidPassword,
+  isValidOTP,
+  sanitizeString,
+  sanitizeEmail,
+  isValidRole
+} = require('../../shared/utils/validation');
 
 const generateToken = (id, role, username, email) => {
   return jwt.sign(
@@ -60,11 +69,26 @@ const sendOtpEmail = async (email, otpCode, context = 'verify your account') => 
 const sendSignupOtp = async (req, res) => {
   try {
     const { email, username } = req.body;
-    if (!email || !username) return res.status(400).json({ message: 'Email and username are required' });
+    
+    // Validation
+    if (!email || !username) {
+      return res.status(400).json({ message: 'Email and username are required' });
+    }
+    
+    const sanitizedEmail = sanitizeEmail(email);
+    const sanitizedUsername = sanitizeString(username);
+    
+    if (!isValidEmail(sanitizedEmail)) {
+      return res.status(400).json({ message: 'Invalid email format' });
+    }
+    
+    if (!isValidUsername(sanitizedUsername)) {
+      return res.status(400).json({ message: 'Username must be 3-30 characters (alphanumeric, _, -)' });
+    }
     
     // Check unique email and username
-    const existingEmail = await User.findOne({ email });
-    const existingUsername = await User.findOne({ username });
+    const existingEmail = await User.findOne({ email: sanitizedEmail });
+    const existingUsername = await User.findOne({ username: sanitizedUsername });
     if (existingEmail) return res.status(400).json({ message: 'Email already registered' });
     if (existingUsername) return res.status(400).json({ message: 'Username is taken' });
 
@@ -72,11 +96,11 @@ const sendSignupOtp = async (req, res) => {
     const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
     
     // Store in DB
-    await Otp.deleteMany({ email }); // Clear previous OTPs
-    await Otp.create({ email, otp: otpCode });
+    await Otp.deleteMany({ email: sanitizedEmail }); // Clear previous OTPs
+    await Otp.create({ email: sanitizedEmail, otp: otpCode });
 
     // Send email
-    const emailSent = await sendOtpEmail(email, otpCode, 'sign up');
+    const emailSent = await sendOtpEmail(sanitizedEmail, otpCode, 'sign up');
     if (!emailSent) {
       return res.status(500).json({ message: 'Failed to send OTP to email due to a server error.' });
     }
@@ -90,15 +114,42 @@ const sendSignupOtp = async (req, res) => {
 const registerUser = async (req, res) => {
   try {
     const { username, email, password, role, otp } = req.body;
+    
+    // Validation
     if (!otp) return res.status(400).json({ message: 'OTP is required' });
+    if (!password) return res.status(400).json({ message: 'Password is required' });
+    
+    const sanitizedEmail = sanitizeEmail(email);
+    const sanitizedUsername = sanitizeString(username);
+    
+    if (!isValidEmail(sanitizedEmail)) {
+      return res.status(400).json({ message: 'Invalid email format' });
+    }
+    
+    if (!isValidUsername(sanitizedUsername)) {
+      return res.status(400).json({ message: 'Username must be 3-30 characters (alphanumeric, _, -)' });
+    }
+    
+    if (!isValidPassword(password)) {
+      return res.status(400).json({ message: 'Password must be at least 8 characters with uppercase, lowercase, and numbers' });
+    }
+    
+    if (!isValidOTP(otp)) {
+      return res.status(400).json({ message: 'Invalid OTP format' });
+    }
 
-    const validOtp = await Otp.findOne({ email, otp });
+    const validOtp = await Otp.findOne({ email: sanitizedEmail, otp });
     if (!validOtp) return res.status(400).json({ message: 'Invalid or expired OTP' });
 
-    const userExists = await User.findOne({ $or: [{ email }, { username }] });
+    const userExists = await User.findOne({ $or: [{ email: sanitizedEmail }, { username: sanitizedUsername }] });
     if (userExists) return res.status(400).json({ message: 'User already exists' });
 
-    const user = await User.create({ username, email, password, role });
+    const user = await User.create({ 
+      username: sanitizedUsername, 
+      email: sanitizedEmail, 
+      password, 
+      role: role && isValidRole(role) ? role : 'Reader' 
+    });
     
     // Clear OTP
     await Otp.deleteOne({ _id: validOtp._id });
@@ -113,7 +164,8 @@ const registerUser = async (req, res) => {
             role: user.role
           },
           {
-            headers: { Authorization: `Bearer ${generateToken(user._id, user.role, user.username, user.email)}` }
+            headers: { Authorization: `Bearer ${generateToken(user._id, user.role, user.username, user.email)}` },
+            timeout: 5000 // 5 second timeout
           }
         );
       } catch (error) {
@@ -139,7 +191,18 @@ const registerUser = async (req, res) => {
 const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
-    const user = await User.findOne({ email });
+    
+    if (!email || !password) {
+      return res.status(400).json({ message: 'Email and password are required' });
+    }
+    
+    const sanitizedEmail = sanitizeEmail(email);
+    
+    if (!isValidEmail(sanitizedEmail)) {
+      return res.status(400).json({ message: 'Invalid email format' });
+    }
+    
+    const user = await User.findOne({ email: sanitizedEmail });
 
     if (user && (await user.matchPassword(password))) {
       res.json({
@@ -161,14 +224,25 @@ const loginUser = async (req, res) => {
 const sendResetOtp = async (req, res) => {
   try {
     const { email } = req.body;
-    const user = await User.findOne({ email });
+    
+    if (!email) {
+      return res.status(400).json({ message: 'Email is required' });
+    }
+    
+    const sanitizedEmail = sanitizeEmail(email);
+    
+    if (!isValidEmail(sanitizedEmail)) {
+      return res.status(400).json({ message: 'Invalid email format' });
+    }
+    
+    const user = await User.findOne({ email: sanitizedEmail });
     if (!user) return res.status(404).json({ message: 'Email not found' });
 
     const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
-    await Otp.deleteMany({ email });
-    await Otp.create({ email, otp: otpCode });
+    await Otp.deleteMany({ email: sanitizedEmail });
+    await Otp.create({ email: sanitizedEmail, otp: otpCode });
 
-    await sendOtpEmail(email, otpCode, 'reset your password');
+    await sendOtpEmail(sanitizedEmail, otpCode, 'reset your password');
     res.json({ message: 'OTP sent for password reset' });
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -178,10 +252,30 @@ const sendResetOtp = async (req, res) => {
 const resetPassword = async (req, res) => {
   try {
     const { email, otp, newPassword } = req.body;
-    const validOtp = await Otp.findOne({ email, otp });
+    
+    // Validation
+    if (!email || !otp || !newPassword) {
+      return res.status(400).json({ message: 'Email, OTP, and new password are required' });
+    }
+    
+    const sanitizedEmail = sanitizeEmail(email);
+    
+    if (!isValidEmail(sanitizedEmail)) {
+      return res.status(400).json({ message: 'Invalid email format' });
+    }
+    
+    if (!isValidOTP(otp)) {
+      return res.status(400).json({ message: 'Invalid OTP format' });
+    }
+    
+    if (!isValidPassword(newPassword)) {
+      return res.status(400).json({ message: 'Password must be at least 8 characters with uppercase, lowercase, and numbers' });
+    }
+    
+    const validOtp = await Otp.findOne({ email: sanitizedEmail, otp });
     if (!validOtp) return res.status(400).json({ message: 'Invalid or expired OTP' });
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: sanitizedEmail });
     if (!user) return res.status(404).json({ message: 'User not found' });
 
     user.password = newPassword;
@@ -198,8 +292,13 @@ const resetPassword = async (req, res) => {
 const updateRole = async (req, res) => {
   try {
     const { role } = req.body;
-    if (!['Reader', 'Author'].includes(role)) {
-      return res.status(400).json({ message: 'Invalid role specified' });
+    
+    if (!role) {
+      return res.status(400).json({ message: 'Role is required' });
+    }
+    
+    if (!isValidRole(role)) {
+      return res.status(400).json({ message: 'Invalid role. Must be Reader or Author' });
     }
     
     // req.user is set by verifyToken middleware (protected route)

@@ -1,6 +1,14 @@
 const Profile = require('../models/Profile');
 const User = require('../models/User');
 const { getChannel, publishToExchange } = require('../../shared/utils/rabbitmq');
+const {
+  isValidEmail,
+  isValidUsername,
+  isValidRole,
+  isValidObjectId,
+  sanitizeString,
+  sanitizeEmail
+} = require('../../shared/utils/validation');
 
 // Generate DiceBear avatar URL
 const generateAvatarUrl = (username) => {
@@ -55,9 +63,25 @@ const getMyProfile = async (req, res) => {
 const createProfileIfNotExists = async (req, res) => {
   try {
     const userId = req.user.id;
-    const username = req.body.username || req.user?.username || `user_${userId.substring(0, 6)}`;
-    const email = req.body.email || req.user?.email || '';
+    let username = req.body.username || req.user?.username || `user_${userId.substring(0, 6)}`;
+    let email = req.body.email || req.user?.email || '';
     const role = req.body.role || req.user?.role || 'Reader';
+    
+    // Sanitize and validate
+    username = sanitizeString(username);
+    email = sanitizeEmail(email);
+    
+    if (!isValidUsername(username)) {
+      return res.status(400).json({ message: 'Invalid username format' });
+    }
+    
+    if (email && !isValidEmail(email)) {
+      return res.status(400).json({ message: 'Invalid email format' });
+    }
+    
+    if (!isValidRole(role)) {
+      return res.status(400).json({ message: 'Invalid role' });
+    }
     
     let profile = await Profile.findOne({ userId });
     if (profile) {
@@ -88,10 +112,15 @@ const createProfileIfNotExists = async (req, res) => {
 const getProfile = async (req, res) => {
   try {
     const { userId } = req.params;
+    
+    if (!userId || typeof userId !== 'string') {
+      return res.status(400).json({ message: 'User ID is required' });
+    }
+    
     let profile = await Profile.findOne({ userId });
     
     // If not found by userId, try other methods
-    if (!profile) {
+    if (!profile && isValidObjectId(userId)) {
       // Try by MongoDB _id
       profile = await Profile.findById(userId);
     }
@@ -118,23 +147,59 @@ const setupProfile = async (req, res) => {
     try {
         const userId = req.user.id;
         const { username, bio, email, role } = req.body;
+        
+        // Validate username if provided
+        if (username) {
+          const sanitizedUsername = sanitizeString(username);
+          if (!isValidUsername(sanitizedUsername)) {
+            return res.status(400).json({ message: 'Username must be 3-30 characters (alphanumeric, _, -)' });
+          }
+        }
+        
+        // Validate email if provided
+        if (email) {
+          const sanitizedEmail = sanitizeEmail(email);
+          if (!isValidEmail(sanitizedEmail)) {
+            return res.status(400).json({ message: 'Invalid email format' });
+          }
+        }
+        
+        // Validate role if provided
+        if (role && !isValidRole(role)) {
+          return res.status(400).json({ message: 'Invalid role. Must be Reader or Author' });
+        }
+        
+        // Validate bio length if provided
+        if (bio !== undefined && (typeof bio !== 'string' || bio.length > 500)) {
+          return res.status(400).json({ message: 'Bio must be a string with max 500 characters' });
+        }
+        
         let profile = await Profile.findOne({ userId });
         
         if(!profile) {
-            const avatar = generateAvatarUrl(username);
+            const sanitizedUsername = sanitizeString(username);
+            const sanitizedEmail = sanitizeEmail(email);
+            
+            const avatar = generateAvatarUrl(sanitizedUsername);
             profile = await Profile.create({ 
               userId, 
-              username, 
-              bio: bio !== undefined ? bio : '',
-              email: email || '',
-              role: role || 'Reader',
+              username: sanitizedUsername, 
+              bio: (bio !== undefined ? sanitizeString(bio) : '') || '',
+              email: sanitizedEmail || '',
+              role: role && isValidRole(role) ? role : 'Reader',
               avatar 
             });
         } else {
-            profile.username = username || profile.username;
-            if (bio !== undefined) profile.bio = bio;
-            if (role !== undefined) profile.role = role;
-            if (email) profile.email = email;
+            if (username) {
+              const sanitizedUsername = sanitizeString(username);
+              profile.username = sanitizedUsername;
+            }
+            if (bio !== undefined) profile.bio = sanitizeString(bio);
+            if (role !== undefined && isValidRole(role)) profile.role = role;
+            if (email) {
+              const sanitizedEmail = sanitizeEmail(email);
+              profile.email = sanitizedEmail;
+            }
             if (!profile.avatar) {
               profile.avatar = generateAvatarUrl(profile.username);
             }
@@ -159,6 +224,11 @@ const followUser = async (req, res) => {
   try {
     const followerId = req.user.id;
     const targetUserId = req.params.userId;
+
+    // Validate target user ID format
+    if (!isValidObjectId(targetUserId)) {
+      return res.status(400).json({ message: 'Invalid user ID format' });
+    }
 
     if (followerId === targetUserId) {
       return res.status(400).json({ message: 'Cannot follow yourself' });

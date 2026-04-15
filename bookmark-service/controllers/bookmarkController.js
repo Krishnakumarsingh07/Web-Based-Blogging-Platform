@@ -1,4 +1,5 @@
 const Bookmark = require('../models/Bookmark');
+const { isValidObjectId } = require('../../shared/utils/validation');
 
 const addBookmark = async (req, res) => {
   try {
@@ -9,6 +10,11 @@ const addBookmark = async (req, res) => {
       return res.status(400).json({ message: 'postId is required' });
     }
 
+    // Validate postId format
+    if (!isValidObjectId(postId)) {
+      return res.status(400).json({ message: 'Invalid post ID format' });
+    }
+
     let bookmark = await Bookmark.findOne({ userId, postId });
     if (bookmark) {
       return res.status(400).json({ message: 'Post already bookmarked' });
@@ -17,9 +23,9 @@ const addBookmark = async (req, res) => {
     bookmark = await Bookmark.create({
       userId,
       postId,
-      postTitle,
-      postAuthorName,
-      postCoverImage
+      postTitle: postTitle || '',
+      postAuthorName: postAuthorName || '',
+      postCoverImage: postCoverImage || null
     });
 
     res.status(201).json(bookmark);
@@ -32,6 +38,11 @@ const removeBookmark = async (req, res) => {
   try {
     const userId = req.user.id;
     const { postId } = req.params;
+
+    // Validate postId format
+    if (!isValidObjectId(postId)) {
+      return res.status(400).json({ message: 'Invalid post ID format' });
+    }
 
     const bookmark = await Bookmark.findOneAndDelete({ userId, postId });
     if (!bookmark) {
@@ -58,6 +69,11 @@ const isPostBookmarked = async (req, res) => {
   try {
     const userId = req.user.id;
     const { postId } = req.params;
+
+    // Validate postId format
+    if (!isValidObjectId(postId)) {
+      return res.status(400).json({ message: 'Invalid post ID format' });
+    }
 
     const bookmark = await Bookmark.findOne({ userId, postId });
     res.json({ isBookmarked: !!bookmark });

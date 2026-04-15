@@ -1,6 +1,11 @@
 const Comment = require('../models/Comment');
 const { getChannel, publishToExchange } = require('../../shared/utils/rabbitmq');
 const { redisClient } = require('../../shared/utils/redis');
+const {
+  isValidStringLength,
+  isValidObjectId,
+  sanitizeString
+} = require('../../shared/utils/validation');
 
 const addComment = async (req, res) => {
   try {
@@ -9,12 +14,31 @@ const addComment = async (req, res) => {
     const authorName = req.user.username || `user_${authorId.substring(0, 6)}`;
     const targetUserId = req.body.postAuthorId || null;
 
+    // Validation
+    if (!postId || !content) {
+      return res.status(400).json({ message: 'Post ID and content are required' });
+    }
+
+    if (!isValidObjectId(postId)) {
+      return res.status(400).json({ message: 'Invalid post ID format' });
+    }
+
+    const sanitizedContent = sanitizeString(content);
+    if (!isValidStringLength(sanitizedContent, 1, 5000)) {
+      return res.status(400).json({ message: 'Comment must be 1-5000 characters' });
+    }
+
+    // Validate parent comment ID if provided
+    if (parentCommentId && !isValidObjectId(parentCommentId)) {
+      return res.status(400).json({ message: 'Invalid parent comment ID format' });
+    }
+
     // Create temporary comment object with ID for immediate response
     const tempCommentId = new Date().getTime().toString();
     const commentData = {
       _id: tempCommentId,
       postId,
-      content,
+      content: sanitizedContent,
       authorId,
       authorName,
       parentCommentId: parentCommentId || null,
@@ -24,7 +48,7 @@ const addComment = async (req, res) => {
     // 1. Queue the comment to RabbitMQ for processing
     await publishToExchange('worker_events', 'comment.persist', {
       postId,
-      content,
+      content: sanitizedContent,
       authorId,
       authorName,
       parentCommentId: parentCommentId || null,
@@ -47,6 +71,11 @@ const addComment = async (req, res) => {
 const getCommentsByPost = async (req, res) => {
   try {
     const { postId } = req.params;
+    
+    // Validate post ID
+    if (!isValidObjectId(postId)) {
+      return res.status(400).json({ message: 'Invalid post ID format' });
+    }
     
     const startTime = performance.now();
     

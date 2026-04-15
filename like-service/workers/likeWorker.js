@@ -1,6 +1,7 @@
 const Like = require('../models/Like');
 const { getChannel } = require('../../shared/utils/rabbitmq');
 const { redisClient } = require('../../shared/utils/redis');
+const { isValidObjectId } = require('../../shared/utils/validation');
 
 const startWorker = async () => {
   try {
@@ -14,9 +15,28 @@ const startWorker = async () => {
 
     channel.consume(q.queue, async (msg) => {
       if (msg) {
-        const payload = JSON.parse(msg.content.toString());
-        
         try {
+          const payload = JSON.parse(msg.content.toString());
+          
+          // Validate payload
+          if (!payload.postId || !payload.userId || !payload.action) {
+            console.warn('[Like Worker] Received payload with missing required fields:', payload);
+            channel.ack(msg);
+            return;
+          }
+          
+          if (!isValidObjectId(payload.postId)) {
+            console.warn('[Like Worker] Invalid postId format:', payload.postId);
+            channel.ack(msg);
+            return;
+          }
+          
+          if (!['LIKE', 'UNLIKE'].includes(payload.action)) {
+            console.warn('[Like Worker] Invalid action:', payload.action);
+            channel.ack(msg);
+            return;
+          }
+          
           // Add an artificial 3-second delay to physically see the message in the queue
           console.log(`[Worker] Received like action ${payload.action} from user ${payload.userId}. Simulating 3s processing delay...`);
           await new Promise(resolve => setTimeout(resolve, 3000));
@@ -24,7 +44,7 @@ const startWorker = async () => {
           if (payload.action === 'LIKE') {
             await Like.updateOne(
                 { postId: payload.postId, userId: payload.userId },
-                { $setOnInsert: { userName: payload.userName } },
+                { $setOnInsert: { userName: payload.userName || '' } },
                 { upsert: true }
             );
             console.log(`Persisted LIKE post: ${payload.postId} by user: ${payload.userId}`);

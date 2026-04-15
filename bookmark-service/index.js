@@ -7,10 +7,31 @@ const { verifyToken } = require('../shared/middleware/auth');
 const { addBookmark, removeBookmark, getBookmarks, isPostBookmarked } = require('./controllers/bookmarkController');
 
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
 app.use(cors());
 
-connectDB('bookmarkDB');
+const setup = async () => {
+  try {
+    await connectDB('bookmarkDB');
+  } catch (error) {
+    console.error('Fatal: Failed to initialize Bookmark Service:', error);
+    process.exit(1);
+  }
+};
+
+setup().catch(error => {
+  console.error('Fatal: Setup failed:', error);
+  process.exit(1);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('Unhandled Rejection at:', promise, 'reason:', reason);
+});
+
+process.on('uncaughtException', (error) => {
+  console.error('Uncaught Exception:', error);
+  process.exit(1);
+});
 
 app.post('/', verifyToken, addBookmark);
 app.delete('/:postId', verifyToken, removeBookmark);
